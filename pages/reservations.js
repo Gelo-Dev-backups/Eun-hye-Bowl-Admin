@@ -63,6 +63,11 @@ function renderReservationsTable(reservations) {
         </select>
       </td>
       <td><textarea rows="1" data-reservation="${res.order_id}" data-field="notes">${res.notes || ''}</textarea></td>
+      <td>
+        <button class="btn btn-secondary btn-sm" data-view-reservation="${res.order_id}" title="View Details">
+          <i class="fas fa-eye"></i>
+        </button>
+      </td>
     </tr>
   `).join('');
 
@@ -78,6 +83,7 @@ function renderReservationsTable(reservations) {
             <th>Party</th>
             <th>Status</th>
             <th>Notes</th>
+            <th>Actions</th>
           </tr>
         </thead>
         <tbody>${rows}</tbody>
@@ -127,6 +133,14 @@ function setupReservationFilters() {
           updateReservationField(id, field, value);
         });
       });
+      
+      // Reattach view details buttons
+      document.querySelectorAll('[data-view-reservation]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const reservationId = btn.getAttribute('data-view-reservation');
+          viewReservationDetails(reservationId);
+        });
+      });
     }
     
     // Update results count
@@ -163,6 +177,92 @@ function setupReservationFilters() {
       updateReservationField(id, field, value);
     });
   });
+  
+  // View details buttons
+  document.querySelectorAll('[data-view-reservation]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const reservationId = btn.getAttribute('data-view-reservation');
+      viewReservationDetails(reservationId);
+    });
+  });
+}
+
+function viewReservationDetails(reservationId) {
+  const reservation = AdminApp.getReservations().find((r) => r.order_id === reservationId);
+  if (!reservation) {
+    AdminApp.showMessage('Reservation not found', 'Error');
+    return;
+  }
+  
+  // Get user info
+  const user = AppData.users.find((u) => u.id === reservation.user_id);
+  const userName = user ? user.fullname : reservation.user_id;
+  const userContact = user ? user.contact : 'N/A';
+  
+  // Format items if any
+  let itemsHtml = '';
+  if (reservation.items && reservation.items.length > 0) {
+    itemsHtml = `
+      <div class="mb-4">
+        <h5 style="margin-bottom: 1rem; color: var(--textLight);">Order Items</h5>
+        <div class="responsive-table">
+          <table class="table" style="margin-bottom: 0;">
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Quantity</th>
+                <th>Unit Price</th>
+                <th>Subtotal</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${reservation.items.map(item => `
+                <tr>
+                  <td>${item.name || item.id}</td>
+                  <td>${item.qty || 1}</td>
+                  <td>₱${(item.price || 0).toFixed(2)}</td>
+                  <td>₱${((item.price || 0) * (item.qty || 1)).toFixed(2)}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }
+  
+  AdminApp.openModal(
+    `Reservation Details - ${reservation.order_id}`,
+    `
+      <div class="reservation-details">
+        <div class="mb-4">
+          <h5 style="margin-bottom: 1rem; color: var(--textLight);">Reservation Information</h5>
+          <div class="details-grid">
+            <div><strong>Reservation ID:</strong> ${reservation.order_id}</div>
+            <div><strong>Customer:</strong> ${userName}</div>
+            <div><strong>Contact:</strong> ${userContact}</div>
+            <div><strong>Date:</strong> ${reservation.reservation_date || 'N/A'}</div>
+            <div><strong>Time:</strong> ${reservation.reservation_time || 'N/A'}</div>
+            <div><strong>Party Size:</strong> ${reservation.party_size || 2} people</div>
+            <div><strong>Status:</strong> <span class="badge ${reservation.status === 'Confirmed' ? 'badge-success' : reservation.status === 'Completed' ? 'badge-success' : reservation.status === 'Cancelled' ? 'badge-warning' : 'badge-warning'}">${reservation.status}</span></div>
+            <div><strong>Created:</strong> ${reservation.created_at || 'N/A'}</div>
+          </div>
+        </div>
+        
+        ${reservation.notes ? `
+          <div class="mb-4">
+            <h5 style="margin-bottom: 1rem; color: var(--textLight);">Special Notes</h5>
+            <div style="background-color: #2a2a2a; padding: 1rem; border-radius: 0.75rem; border: 1px solid #444;">
+              ${reservation.notes}
+            </div>
+          </div>
+        ` : ''}
+        
+        ${itemsHtml}
+      </div>
+    `,
+    ''
+  );
 }
 
 function updateReservationField(id, field, value) {

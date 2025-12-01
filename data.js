@@ -53,8 +53,99 @@ const AppData = {
     { id: "RIDER003", name: "Choi Hana", contact: "09961234567" }
   ],
   orders: [
-    { order_id: "ORD001", user_id: "USER001", items: [ { id: "KOR001", name: "Kimchi Fried Rice", price: 180, qty: 2 } ], subtotal: 360, delivery_fee: 35, total: 395, status: "On the Way", rider_id: "RIDER001", created_at: "2025-11-26 14:20" },
-    { order_id: "RES001", user_id: "USER001", type: "reservation", reservation_date: "2025-11-30", reservation_time: "18:30", party_size: 4, notes: "Window seat", status: "Confirmed", created_at: "2025-11-25 09:00" }
+    // Delivery Orders
+    { 
+      order_id: "ORD001", 
+      user_id: "USER001", 
+      items: [ 
+        { id: "SPECIAL001", name: "Bibimbap", price: 129, qty: 1, size: "regular" },
+        { id: "NOODLE001", name: "Ramyun", price: 85, qty: 1, size: "large" },
+        { id: "DRINK003", name: "Soft Drinks", price: 40, qty: 2, option: "Coke" }
+      ], 
+      subtotal: 294, 
+      delivery_fee: 35, 
+      total: 329, 
+      status: "Delivered", 
+      rider_id: "RIDER001", 
+      payment_method: "GCash",
+      created_at: "2025-01-15 10:30" 
+    },
+    { 
+      order_id: "ORD002", 
+      user_id: "USER001", 
+      items: [ 
+        { id: "SPECIAL005", name: "Sizzling Sisig", price: 99, qty: 1, option: "Pork" },
+        { id: "SPECIAL006", name: "Silog", price: 75, qty: 2, option: "Tocino" },
+        { id: "DRINK005", name: "Couple Frappe", price: 99, qty: 1, option: "Chocolate" }
+      ], 
+      subtotal: 348, 
+      delivery_fee: 35, 
+      total: 383, 
+      status: "Preparing", 
+      rider_id: "", 
+      payment_method: "Pay Later",
+      created_at: "2025-01-15 12:15" 
+    },
+    { 
+      order_id: "ORD003", 
+      user_id: "USER001", 
+      items: [ 
+        { id: "SPECIAL002", name: "Bulgogi", price: 149, qty: 1, size: "large" },
+        { id: "NOODLE003", name: "Japchae", price: 129, qty: 1, size: "large" },
+        { id: "DRINK001", name: "Lemon Iced Tea", price: 30, qty: 2, size: "glass" }
+      ], 
+      subtotal: 338, 
+      delivery_fee: 35, 
+      total: 373, 
+      status: "On the Way", 
+      rider_id: "RIDER002", 
+      payment_method: "GCash",
+      created_at: "2025-01-15 11:45" 
+    },
+    { 
+      order_id: "ORD004", 
+      user_id: "USER001", 
+      items: [ 
+        { id: "UNLI001", name: "UNLI Pinoy Streetfoods", price: 119, qty: 1 },
+        { id: "DRINK002", name: "Fresh Lemonade", price: 60, qty: 1, size: "glass" },
+        { id: "NOODLE005", name: "Kimbap", price: 89, qty: 1 }
+      ], 
+      subtotal: 268, 
+      delivery_fee: 35, 
+      total: 303, 
+      status: "Order Placed", 
+      rider_id: "", 
+      payment_method: "Other",
+      created_at: "2025-01-15 13:20" 
+    },
+    { 
+      order_id: "ORD005", 
+      user_id: "USER001", 
+      items: [ 
+        { id: "SPECIAL007", name: "Chicken Inasal / Ayam Madura", price: 119, qty: 2 },
+        { id: "NOODLE006", name: "Dumplings", price: 35, qty: 3 },
+        { id: "DRINK004", name: "Juice", price: 40, qty: 2, option: "Mango" }
+      ], 
+      subtotal: 408, 
+      delivery_fee: 35, 
+      total: 443, 
+      status: "Order Placed", 
+      rider_id: "", 
+      payment_method: "GCash",
+      created_at: "2025-01-15 13:45" 
+    },
+    // Reservation
+    { 
+      order_id: "RES001", 
+      user_id: "USER001", 
+      type: "reservation", 
+      reservation_date: "2025-01-20", 
+      reservation_time: "18:30", 
+      party_size: 4, 
+      notes: "Window seat preferred", 
+      status: "Confirmed", 
+      created_at: "2025-01-15 09:00" 
+    }
   ],
   deliveryStatuses: ["Order Placed", "Preparing", "On the Way", "Delivered"],
   reservationSettings: {
