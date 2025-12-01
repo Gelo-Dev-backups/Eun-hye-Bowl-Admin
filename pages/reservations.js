@@ -4,7 +4,52 @@ document.addEventListener('DOMContentLoaded', () => {
 
 function renderReservations() {
   const view = document.getElementById('viewContainer');
-  const reservations = AdminApp.getReservations();
+  const allReservations = AdminApp.getReservations();
+  
+  const statusOptions = [
+    '<option value="">All Status</option>',
+    ...['Confirmed', 'Seated', 'Completed', 'Cancelled'].map(status => `<option value="${status}">${status}</option>`)
+  ].join('');
+
+  view.innerHTML = `
+    <div class="section">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3>Dine-in Reservations</h3>
+        <button class="btn btn-primary" id="addReservationBtn"><i class="fas fa-plus"></i> Add Reservation</button>
+      </div>
+      <div class="table-controls mb-3">
+        <div class="table-search-filter">
+          <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="reservationSearch" placeholder="Search by ID, user, date, or notes..." />
+          </div>
+          <div class="filter-box">
+            <select id="reservationStatusFilter" class="filter-select">
+              ${statusOptions}
+            </select>
+          </div>
+        </div>
+        <div id="reservationResultsCount" class="results-count"></div>
+      </div>
+      <div id="reservationsTableContainer">
+        ${renderReservationsTable(allReservations)}
+      </div>
+    </div>
+  `;
+
+  setupReservationFilters();
+  
+  const addBtn = document.getElementById('addReservationBtn');
+  if (addBtn) {
+    addBtn.addEventListener('click', openReservationModal);
+  }
+}
+
+function renderReservationsTable(reservations) {
+  if (reservations.length === 0) {
+    return AdminApp.renderEmpty('No reservations found.');
+  }
+  
   const rows = reservations.map((res) => `
     <tr>
       <td>${res.order_id}</td>
@@ -21,34 +66,95 @@ function renderReservations() {
     </tr>
   `).join('');
 
-  view.innerHTML = `
-    <div class="section">
-      <div class="d-flex justify-content-between align-items-center mb-3">
-        <h3>Dine-in Reservations</h3>
-        <button class="btn btn-primary" id="addReservationBtn"><i class="fas fa-plus"></i> Add Reservation</button>
-      </div>
-      ${reservations.length === 0
-        ? AdminApp.renderEmpty('No reservations captured yet.')
-        : `
-          <div class="responsive-table">
-            <table class="table">
-              <thead>
-                <tr>
-                  <th>ID</th>
-                  <th>User</th>
-                  <th>Date</th>
-                  <th>Time</th>
-                  <th>Party</th>
-                  <th>Status</th>
-                  <th>Notes</th>
-                </tr>
-              </thead>
-              <tbody>${rows}</tbody>
-            </table>
-          </div>`}
+  return `
+    <div class="responsive-table">
+      <table class="table" id="reservationsTable">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>User</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Party</th>
+            <th>Status</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>
     </div>
   `;
+}
 
+function setupReservationFilters() {
+  const searchInput = document.getElementById('reservationSearch');
+  const statusFilter = document.getElementById('reservationStatusFilter');
+  const resultsCount = document.getElementById('reservationResultsCount');
+  
+  function filterReservations() {
+    const searchTerm = (searchInput?.value || '').toLowerCase().trim();
+    const statusValue = statusFilter?.value || '';
+    
+    let filtered = AdminApp.getReservations();
+    
+    // Filter by search term
+    if (searchTerm) {
+      filtered = filtered.filter(res => {
+        const orderId = (res.order_id || '').toLowerCase();
+        const userId = (res.user_id || '').toLowerCase();
+        const date = (res.reservation_date || '').toLowerCase();
+        const notes = (res.notes || '').toLowerCase();
+        return orderId.includes(searchTerm) || userId.includes(searchTerm) || date.includes(searchTerm) || notes.includes(searchTerm);
+      });
+    }
+    
+    // Filter by status
+    if (statusValue) {
+      filtered = filtered.filter(res => res.status === statusValue);
+    }
+    
+    // Update table
+    const container = document.getElementById('reservationsTableContainer');
+    if (container) {
+      container.innerHTML = renderReservationsTable(filtered);
+      
+      // Reattach event listeners
+      document.querySelectorAll('[data-reservation]').forEach((el) => {
+        el.addEventListener('change', () => {
+          const id = el.getAttribute('data-reservation');
+          const field = el.getAttribute('data-field');
+          const value = field === 'party_size' ? parseInt(el.value, 10) || 2 : el.value;
+          updateReservationField(id, field, value);
+        });
+      });
+    }
+    
+    // Update results count
+    if (resultsCount) {
+      const total = AdminApp.getReservations().length;
+      const showing = filtered.length;
+      if (showing === total) {
+        resultsCount.textContent = `Showing all ${total} reservations`;
+      } else {
+        resultsCount.textContent = `Showing ${showing} of ${total} reservations`;
+      }
+    }
+  }
+  
+  if (searchInput) {
+    searchInput.addEventListener('input', filterReservations);
+  }
+  if (statusFilter) {
+    statusFilter.addEventListener('change', filterReservations);
+  }
+  
+  // Initial count
+  if (resultsCount) {
+    const total = AdminApp.getReservations().length;
+    resultsCount.textContent = `Showing all ${total} reservations`;
+  }
+  
+  // Initial event listeners
   document.querySelectorAll('[data-reservation]').forEach((el) => {
     el.addEventListener('change', () => {
       const id = el.getAttribute('data-reservation');
@@ -57,8 +163,6 @@ function renderReservations() {
       updateReservationField(id, field, value);
     });
   });
-
-  document.getElementById('addReservationBtn').addEventListener('click', openReservationModal);
 }
 
 function updateReservationField(id, field, value) {

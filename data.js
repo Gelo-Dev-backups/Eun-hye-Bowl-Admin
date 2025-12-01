@@ -1,12 +1,45 @@
 const AppData = {
-  categories: ["Drinks", "Snacks", "Meals", "Essentials"],
+  categories: ["Eunhye Specials", "Noodles/Sides", "Unli", "Drinks"],
   items: [
-    { id: "KOR001", name: "Kimchi Fried Rice", image: "", category: "Meals", price: 180, description: "Savory fried rice with kimchi and egg.", nutritional_info: "Calories: 450", stock: 10, status: "available" },
-    { id: "KOR002", name: "Tteokbokki", image: "", category: "Meals", price: 150, description: "Spicy rice cakes in gochujang sauce.", nutritional_info: "Calories: 300", stock: 8, status: "available" },
-    { id: "KOR003", name: "Korean Fried Chicken (2pcs)", image: "", category: "Meals", price: 220, description: "Crispy double-fried wings, sweet-spicy glaze.", nutritional_info: "Calories: 520", stock: 5, status: "available" },
-    { id: "KOR004", name: "Bibimbap", image: "", category: "Meals", price: 210, description: "Mixed rice with veggies, gochujang, and egg.", nutritional_info: "Calories: 480", stock: 7, status: "available" },
-    { id: "KOR005", name: "Soju Bottle", image: "", category: "Drinks", price: 120, description: "Classic Korean spirit. (21+)", nutritional_info: "Alcohol: 16%—Serve responsibly", stock: 12, status: "available" },
-    { id: "KOR006", name: "Bingsoo (Dessert)", image: "", category: "Snacks", price: 170, description: "Shaved ice dessert with toppings.", nutritional_info: "Calories: 360", stock: 0, status: "out_of_stock" }
+    // ============================
+    // EUNHYE SPECIALS
+    // ============================
+    { id: "SPECIAL001", name: "Bibimbap", category: "Eunhye Specials", price: { bowl: 69, regular: 129, large: 129 }, options: [], image: "", stock: 10, status: "available" },
+    { id: "SPECIAL002", name: "Bulgogi", category: "Eunhye Specials", price: { bowl: 99, regular: 99, large: 149 }, options: [], image: "", stock: 10, status: "available" },
+    { id: "SPECIAL003", name: "Dakgangjeong", category: "Eunhye Specials", price: { bowl: 99, regular: 129, large: 149 }, options: [], image: "", stock: 10, status: "available" },
+    { id: "SPECIAL004", name: "Samgyup To Go", category: "Eunhye Specials", price: { regular: 99, large: 129 }, options: [], image: "", stock: 10, status: "available" },
+    { id: "SPECIAL005", name: "Sizzling Sisig", category: "Eunhye Specials", price: 99, options: ["Pork", "Beef", "Bangus", "Tuna"], image: "", stock: 10, status: "available" },
+    { id: "SPECIAL006", name: "Silog", category: "Eunhye Specials", price: 75, options: ["Spam", "Hotdog", "Longganisa", "Tocino", "Corned Beef"], image: "", stock: 10, status: "available" },
+    { id: "SPECIAL007", name: "Chicken Inasal / Ayam Madura", category: "Eunhye Specials", price: 119, options: [], image: "", stock: 10, status: "available" },
+    { id: "SPECIAL008", name: "Bulgogi Kimchi Rice Bowl", category: "Eunhye Specials", price: 85, options: [], image: "", stock: 10, status: "available" },
+
+    // ============================
+    // NOODLES, RICE CAKES & SIDES
+    // ============================
+    { id: "NOODLE001", name: "Ramyun", category: "Noodles/Sides", price: { regular: 55, large: 85 }, options: [], image: "", stock: 10, status: "available" },
+    { id: "NOODLE002", name: "Samyang", category: "Noodles/Sides", price: 99, options: [], image: "", stock: 10, status: "available" },
+    { id: "NOODLE003", name: "Japchae", category: "Noodles/Sides", price: { regular: 109, large: 129 }, options: [], image: "", stock: 10, status: "available" },
+    { id: "NOODLE004", name: "Tteokbokki", category: "Noodles/Sides", price: 99, options: [], image: "", stock: 10, status: "available" },
+    { id: "NOODLE005", name: "Kimbap", category: "Noodles/Sides", price: 89, options: [], image: "", stock: 10, status: "available" },
+    { id: "NOODLE006", name: "Dumplings", category: "Noodles/Sides", price: 35, options: [], image: "", stock: 10, status: "available" },
+
+    // ============================
+    // UNLIS
+    // ============================
+    { id: "UNLI001", name: "UNLI Pinoy Streetfoods", category: "Unli", price: 119, options: [], image: "", stock: 10, status: "available" },
+    { id: "UNLI002", name: "UNLI Pork Samgyupsal", category: "Unli", price: 199, options: [], image: "", stock: 10, status: "available" },
+    { id: "UNLI003", name: "UNLI Chicken Wings", category: "Unli", price: 229, options: [], image: "", stock: 10, status: "available" },
+    { id: "UNLI004", name: "UNLI Samgyup with Chicken Wings", category: "Unli", price: 269, options: [], image: "", stock: 10, status: "available" },
+    { id: "UNLI005", name: "Samgyupsal Set", category: "Unli", price: 499, options: [], image: "", stock: 10, status: "available" },
+
+    // ============================
+    // DRINKS
+    // ============================
+    { id: "DRINK001", name: "Lemon Iced Tea", category: "Drinks", price: { pitcher: 120, glass: 30 }, options: [], image: "", stock: 10, status: "available" },
+    { id: "DRINK002", name: "Fresh Lemonade", category: "Drinks", price: { pitcher: 120, glass: 60 }, options: [], image: "", stock: 10, status: "available" },
+    { id: "DRINK003", name: "Soft Drinks", category: "Drinks", price: { can: 40 }, options: ["Coke", "Sprite", "Royal"], image: "", stock: 10, status: "available" },
+    { id: "DRINK004", name: "Juice", category: "Drinks", price: 40, options: ["Pineapple", "Orange", "Mango"], image: "", stock: 10, status: "available" },
+    { id: "DRINK005", name: "Couple Frappe", category: "Drinks", price: 99, options: ["Cookie Crumble", "Dark Chocolate", "Chocolate", "Blueberry", "Strawberry", "Oreo", "Mocha", "Caramel", "Matcha", "Taro"], image: "", stock: 10, status: "available" }
   ],
   users: [
     { id: "USER001", username: "angelo", password: "1234", fullname: "Anghelo James", address: "Balanga City", contact: "09123456789", saved_addresses: [ { label: "Home", details: "Balanga City, Bataan" } ] }
@@ -31,7 +64,7 @@ const AppData = {
   settings: {
     deliveryFeeDefault: 35,
     paymentMethods: ["GCash", "Other", "Pay Later"],
-    categoriesNote: "Meals, Snacks, Drinks, Essentials"
+    categoriesNote: "Eunhye Specials, Noodles/Sides, Unli, Drinks"
   }
 };
 
